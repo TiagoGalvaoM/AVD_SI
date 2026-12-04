@@ -1,0 +1,100 @@
+/* Correlação clima × doenças */
+.corr-why { align-items: flex-start; }
+.corr-why em { color: var(--ink-1, #e2e8f0); font-style: normal; }
+
+/* chips de ρ (visão geral, estatísticas) */
+.corr-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  min-width: 3.6rem;
+  justify-content: center;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.corr-chip small { font-weight: 400; opacity: 0.8; font-size: 0.6875rem; }
+.corr-chip.sample { min-width: 2.6rem; background: #2b374b; color: #e2e8f0; }
+
+/* marcação de significância: forma, não só cor */
+.tier-significativa { box-shadow: inset 0 0 0 2px #e2e8f0; }
+.tier-indicio { outline: 1.5px dashed #e2e8f0; outline-offset: -4px; }
+.tier-nao_significativa { font-weight: 400 !important; opacity: 0.92; }
+
+.corr-overview { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 0.8125rem; }
+.corr-overview th { color: var(--ink-2, #94a3b8); font-weight: 500; text-align: center; padding: 0.25rem; }
+.corr-overview th[scope='row'] { text-align: left; color: var(--ink-1, #e2e8f0); white-space: nowrap; }
+.corr-overview td { text-align: center; }
+.corr-overview .sep { border-left: 1px solid var(--hairline, #334155); padding-left: 0.6rem; }
+.corr-overview tbody tr { cursor: pointer; }
+.corr-overview tbody tr:hover th[scope='row'] { color: #fff; }
+.corr-overview tbody tr.active th[scope='row'] { color: #fff; box-shadow: inset 3px 0 0 #338ced; padding-left: 0.6rem; }
+.corr-overview tbody tr:focus-visible { outline: 2px solid #338ced; }
+
+/* mapa de calor */
+.heatmap { display: grid; gap: 2px; align-items: stretch; min-width: 760px; }
+.hm-corner, .hm-colhead { color: var(--ink-2, #94a3b8); font-size: 0.75rem; text-align: center; padding: 0.25rem 0; }
+.hm-corner { text-align: left; }
+.hm-rowhead {
+  display: flex; flex-direction: column; justify-content: center;
+  color: var(--ink-1, #e2e8f0); font-size: 0.8125rem; padding: 0 0.5rem 0 0;
+}
+.hm-rowhead small { color: var(--ink-3, #64748b); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.hm-rowhead.group-start, .hm-cell.group-start { margin-top: 6px; }
+.hm-cell {
+  border: 0; border-radius: 4px; height: 38px; font-size: 0.75rem; font-weight: 600;
+  font-variant-numeric: tabular-nums; cursor: pointer; padding: 0;
+}
+.hm-cell:hover { filter: brightness(1.15); }
+.hm-cell.active { outline: 2px solid #338ced; outline-offset: 1px; position: relative; z-index: 1; }
+.hm-cell:focus-visible { outline: 2px solid #338ced; outline-offset: 1px; }
+
+.heat-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 0.9rem; font-size: 0.75rem; color: var(--ink-2, #94a3b8); }
+.heat-scale { display: flex; flex-direction: column; gap: 3px; width: 230px; }
+.heat-ramp { display: flex; height: 10px; border-radius: 3px; overflow: hidden; }
+.heat-ramp span { flex: 1; }
+.heat-ramp-labels { display: flex; justify-content: space-between; }
+.tier-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.tier-legend li { display: flex; align-items: center; gap: 0.45rem; }
+
+/* detalhe */
+.corr-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; font-size: 0.8125rem; color: var(--ink-2, #94a3b8); margin-bottom: 0.5rem; }
+.corr-stats .corr-chip { font-size: 0.9375rem; padding: 0.3rem 0.6rem; }
+.corr-tier { color: var(--ink-1, #e2e8f0); }
+
+/* escala anual */
+.annual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem 1.5rem; }
+.annual-rho { font-weight: 400; color: var(--ink-2, #94a3b8); margin-left: 0.4rem; font-size: 0.75rem; }
+.annual-rho.sig { color: var(--ink-1, #e2e8f0); font-weight: 600; }
+
+/* correlação parcial: halteres ρ simples → ρ parcial */
+.partial-summary { margin: 0 0 0.9rem; padding-left: 1.1rem; color: var(--ink-1, #e2e8f0); font-size: 0.8125rem; line-height: 1.55; }
+.partial-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 0.8125rem; }
+.partial-table td { color: var(--ink-1, #e2e8f0); }
+.partial-table th, .partial-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--hairline, #334155); text-align: left; vertical-align: middle; }
+.partial-table thead th { color: var(--ink-2, #94a3b8); font-weight: 500; font-size: 0.75rem; }
+.partial-table th[scope='row'] { color: var(--ink-1, #e2e8f0); font-weight: 500; }
+.partial-table th[scope='row'] small, .partial-p { display: block; color: var(--ink-3, #64748b); font-size: 0.6875rem; font-weight: 400; }
+.partial-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.partial-ctrl { color: var(--ink-2, #94a3b8); font-size: 0.75rem; max-width: 190px; }
+.partial-axis-head { display: flex; justify-content: space-between; width: 220px; }
+.partial-track-cell { width: 236px; }
+.partial-track { position: relative; width: 220px; height: 22px; }
+.partial-zero { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #64748b; }
+.partial-link { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #64748b; }
+.partial-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-sizing: border-box; }
+.partial-dot.simple { border: 2px solid #94a3b8; background: #1e293b; }
+.partial-dot.filled { box-shadow: 0 0 0 2px #1e293b; }
+.partial-dot.filled.tier-significativa { box-shadow: 0 0 0 2px #1e293b, 0 0 0 3.5px #e2e8f0; }
+.partial-dot.static { position: relative; display: inline-block; top: auto; margin: 0; }
+.tier-text { white-space: nowrap; }
+.tier-text.t-significativa { color: #e2e8f0; font-weight: 600; }
+.tier-text.t-indicio { color: #cbd5e1; }
+.tier-text.t-nao_significativa { color: var(--ink-3, #64748b); }
+.partial-legend { margin-top: 0.75rem; font-size: 0.75rem; color: var(--ink-2, #94a3b8); }
+.partial-annual-title { margin-top: 1.25rem; }
+.partial-annual { max-width: 720px; }
+.sig-strong { color: #e2e8f0; font-weight: 600; }

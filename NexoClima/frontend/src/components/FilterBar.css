@@ -1,0 +1,146 @@
+.filter-bar {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.filter-section h3 {
+  margin: 0 0 1rem 0;
+  color: #ecf0f1;
+  font-size: 1.2rem;
+}
+
+.filter-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  color: #bdc3c7;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.filter-group select,
+.filter-group input[type='date'] {
+  padding: 0.6rem;
+  border: 1px solid #34495e;
+  border-radius: 6px;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  font-size: 0.9rem;
+  transition: border-color 0.3s;
+}
+
+.filter-group select:focus,
+.filter-group input[type='date']:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+.period-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.period-btn {
+  padding: 0.5rem 1rem;
+  background-color: #34495e;
+  color: #ecf0f1;
+  border: 1px solid #4a5f7f;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.period-btn:hover {
+  background-color: #4a5f7f;
+  transform: translateY(-2px);
+}
+
+.period-btn:active {
+  transform: translateY(0);
+}
+
+.date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.date-inputs span {
+  color: #95a5a6;
+  font-size: 0.85rem;
+}
+
+.reset-btn {
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1.5rem;
+}
+
+.reset-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #34495e;
+}
+
+.filter-tag {
+  background-color: #3498db;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ---- tema escuro unificado: barra compacta, sem gradientes ---- */
+.filter-bar {
+  background: var(--surface-2, #162032) !important;
+  border-bottom: 1px solid var(--hairline, #334155);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0.9rem 2rem !important;
+  margin-bottom: 0 !important;
+}
+.filter-bar h3 { font-size: 0.875rem !important; color: var(--ink-2, #94a3b8) !important; margin-bottom: 0.5rem !important; }
+.filter-controls { margin-bottom: 0 !important; gap: 1rem !important; }
+.filter-group label { font-size: 0.75rem !important; color: var(--ink-2, #94a3b8) !important; }
+.period-btn {
+  background: transparent !important; border: 1px solid var(--hairline, #334155) !important;
+  color: var(--ink-2, #94a3b8) !important; padding: 0.3rem 0.7rem !important; font-size: 0.8125rem !important;
+}
+.period-btn.active, .period-btn:hover { background: var(--accent, #2370cd) !important; color: #fff !important; border-color: transparent !important; }
+.reset-btn {
+  background: transparent !important; border: 1px solid var(--hairline, #334155) !important;
+  color: var(--ink-2, #94a3b8) !important; box-shadow: none !important; padding: 0.4rem 0.9rem !important;
+}
+.reset-btn:hover { color: var(--ink-1, #e2e8f0) !important; border-color: var(--ink-3, #64748b) !important; }
+.filter-tag { background: rgba(51, 140, 237, 0.18) !important; border: 1px solid rgba(51, 140, 237, 0.45); }

@@ -1,0 +1,87 @@
+/* Boletim: página A4 clara, igual na tela e no PDF */
+.bulletin-wrap { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+.bulletin-actions {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; width: 210mm; max-width: 100%;
+  color: var(--ink-2, #94a3b8); font-size: 0.8125rem;
+}
+.bulletin-actions p { flex: 1 1 320px; margin: 0; }
+.primary-button {
+  display: inline-flex; align-items: center; gap: 0.45rem; border: 0; border-radius: 8px;
+  background: var(--accent, #2370cd); color: #fff; font-weight: 600; padding: 0.55rem 1rem; cursor: pointer;
+}
+.primary-button:disabled { opacity: 0.5; cursor: default; }
+
+.bulletin {
+  width: 210mm; max-width: 100%; min-height: 297mm; box-sizing: border-box; padding: 14mm 14mm 10mm;
+  background: #fff; color: #191919; border-radius: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-size: 9.5pt; line-height: 1.45;
+}
+.bulletin h1 { font-size: 16pt; margin: 0.1rem 0 0.2rem; color: #191919; }
+.bulletin h2 {
+  font-size: 10.5pt; margin: 0.9rem 0 0.4rem; color: #191919; padding-bottom: 0.2rem; border-bottom: 1px solid #d1d5db;
+}
+.b-header { border-bottom: 3px solid #257de0; padding-bottom: 0.5rem; }
+.b-kicker { margin: 0; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #555; }
+.b-sub { margin: 0; color: #555; }
+.b-muted { color: #555; font-size: 8.5pt; }
+
+.b-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.b-table th { text-align: left; font-weight: 600; color: #555; border-bottom: 1px solid #9ca3af; padding: 0.25rem 0.35rem; }
+.b-table td { border-bottom: 1px solid #e5e7eb; padding: 0.3rem 0.35rem; vertical-align: top; }
+.b-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.b-table.compact td { padding: 0.2rem 0.35rem; }
+
+.b-badge {
+  display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; font-weight: 600; font-size: 8.5pt;
+  color: #191919; border: 1.5px solid var(--status); border-radius: 999px; padding: 0.05rem 0.45rem;
+}
+.b-badge svg { color: var(--status); }
+
+.b-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.b-tiles > div { display: flex; flex-direction: column; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0.45rem 0.6rem; }
+.b-label { font-size: 8pt; color: #555; }
+.b-value { font-size: 14pt; font-weight: 700; }
+
+.b-charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.8rem; }
+.b-fig { margin: 0; }
+.b-fig figcaption { font-size: 8.5pt; margin-bottom: 0.2rem; }
+.b-fig-legend { font-size: 7.5pt; color: #555; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.35rem; }
+.b-fig-legend .k { display: inline-block; width: 14px; height: 0; border-top: 2px solid #d4561a; }
+.b-fig-legend .k.dashed { border-top-style: dashed; }
+.b-fig-legend .k.band { height: 8px; border: 0; background: rgba(212, 86, 26, 0.18); }
+.b-fig-legend .k.ref { border-top: 1.5px dotted #666; }
+
+.b-findings { margin: 0; padding-left: 1rem; }
+.b-findings li { margin-bottom: 0.3rem; }
+.b-footer { margin-top: 0.9rem; border-top: 1px solid #d1d5db; padding-top: 0.4rem; font-size: 7.8pt; color: #444; }
+.b-footer p { margin: 0 0 0.25rem; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body, #root, .App, .app-container, .main-content, .content-area { background: #fff !important; }
+  .sidebar, .top-bar, .dashboard-footer, .no-print, .filter-bar { display: none !important; }
+  .main-content, .content-area { margin: 0 !important; padding: 0 !important; width: auto !important; }
+  .bulletin-wrap { display: block; }
+  .bulletin { box-shadow: none; border-radius: 0; width: 210mm; min-height: auto; }
+  .bulletin section, .b-fig { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* larguras da tabela de situação: a coluna de projeção precisa de espaço */
+.b-table.situation th:nth-child(1) { width: 19%; }
+.b-table.situation th:nth-child(2) { width: 10%; }
+.b-table.situation th:nth-child(3),
+.b-table.situation th:nth-child(4) { width: 11%; }
+.b-table.situation th:nth-child(5) { width: 31%; }
+
+@media print {
+  .bulletin { padding: 10mm 12mm 6mm; font-size: 9pt; }
+  .bulletin h2 { margin-top: 0.6rem; }
+  .b-charts { margin-top: 0.5rem; }
+}
+@media print {
+  .bulletin { font-size: 8.7pt; line-height: 1.38; }
+  .b-table td { padding: 0.18rem 0.3rem; }
+  .b-footer { font-size: 7.2pt; margin-top: 0.5rem; }
+  .b-findings li { margin-bottom: 0.15rem; }
+}
